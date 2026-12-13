@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <unordered_map>
+
 #include "command.h"
 // modules
 #include "kruskal.h"
@@ -29,7 +31,58 @@ public:
 	MCICommand() : ICommand("Minimum-cost infrastructure") {}
 	void exec() override
 	{
-		// TODO
+		int n, e;
+		cin >> n >> e;
+
+		unordered_map<string, int> map;
+		string *nodes = new string[n];
+		for(int i = 0; i < n; i++)
+		{
+			string input;
+			cin >> input;
+
+			map[input] = i;
+			nodes[i] = input;
+		}
+
+		Edge *edges = new Edge[e];
+		for(int i = 0; i < e; i++)
+		{
+			string from, to;
+			int w;
+
+			cin >> from >> to >> w;
+			edges[i].from = map[from];
+			edges[i].to = map[to];
+			edges[i].w = w;
+		}
+
+		Edge *result;
+		int size;
+		int cost;
+
+		result = kruskal(n, e, edges, &size, &cost);
+		if(!result)
+		{
+			cout << "No spanning tree exists.\n";
+			cout << "The Network is disconnected.\n";
+		}
+		else
+		{
+			cout << "Selected MST edges:\n";
+			for(int i = 0; i < size; i++)
+			{
+				cout << nodes[result[i].from] << " - "
+					 << nodes[result[i].to] << " : "
+					 << result[i].w
+					 << endl;
+			}
+			cout << "Total installation cost: " << cost << endl;
+			delete[] result;
+		}
+
+		delete[] nodes;
+		delete[] edges;
 	}
 };
 
