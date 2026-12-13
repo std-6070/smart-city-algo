@@ -1,5 +1,5 @@
-#ifndef _KRUSKAL_H_
-#define _KRUSKAL_H_
+#ifndef _KAHN_H_
+#define _KAHN_H_
 
 #include "graph.h"
 
@@ -11,4 +11,4 @@
  */
 int *kahn(Graph *g, int *size);
 
-#endif // _KRUSKAL_H_
+#endif // _KAHN_H_

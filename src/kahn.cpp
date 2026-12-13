@@ -17,7 +17,7 @@ void dfs(int v, Graph *g, int *visited, int *stack, int *index, int *cycle) {
 
 	visited[v] = GRAY;
 
-	for(int i = 1; i < g->V; i++) {
+	for(int i = 0; i < g->V; i++) {
 		if(g->E[v][i]) {
 			dfs(i, g, visited, stack, index, cycle);
 		}
@@ -43,7 +43,7 @@ int *kahn(Graph *g, int *size) {
 	for(i = 0; i < g->V; i++)
 		visited[i] = 0;
 
-	for(i = 1; i < g->V; i++) {
+	for(i = 0; i < g->V; i++) {
 		if(!visited[i]) {
 			dfs(i, g, visited, stack, &index, &cycle);
 			if(cycle)
