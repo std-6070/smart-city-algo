@@ -39,12 +39,12 @@ Edge *kruskal(int num_vertices, int n, Edge *e, int *size, int *cost)
 {
 	qsort(e, n, sizeof(Edge), comparator);
 
-	int rank[n];
-	int parent[n];
+	int rank[255];
+	int parent[255];
 	Edge list[n];
 	int ilist = 0;
 
-	makeset(rank, parent, n);
+	makeset(rank, parent, 255);
 
 	*cost = 0;
 	for(int i = 0; i < n; i++) {
