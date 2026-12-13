@@ -1,20 +1,22 @@
 #ifndef _COMMAND_H_
 #define _COMMAND_H_
 
+#include <string>
+
 class ICommand
 {
 protected:
-	string desc;
+	std::string title;
 
 public:
-	ICommand(string _desc)
+	ICommand(std::string _title)
 	{
-		desc = _desc;
+		title = _title;
 	}
 
-	string getDesc()
+	std::string getTitle()
 	{
-		return desc;
+		return title;
 	}
 
 	virtual void exec() = 0;
