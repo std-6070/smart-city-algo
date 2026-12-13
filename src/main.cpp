@@ -96,7 +96,59 @@ public:
 	TSCommand() : ICommand("Task scheduling") {}
 	void exec() override
 	{
-		// TODO
+		int n, e;
+		cin >> n >> e;
+
+		unordered_map<string, int> map;
+		string *nodes = new string[n];
+
+		for(int i = 0; i < n; i++)
+		{
+			string node;
+			cin >> node;
+
+			map[node] = i;
+			nodes[i] = node;
+		}
+	
+		Graph g;
+		init_graph(n, &g);
+
+		for(int i = 0; i < e; i++)
+		{
+			string from, to;
+			cin >> from >> to;
+
+			add_edge(&g, map[from], map[to]);
+		}
+
+		int *result;
+		int size;
+
+		result = kahn(&g, &size);
+		if(!result)
+		{
+			cout << "Cycle detected.\n";
+			cout << "No valid execution order exists.\n";
+		}
+		else
+		{
+			cout << "Valid execution order:\n";
+			for(int i = 0; i < size; i++)
+			{
+				cout << nodes[result[i]];
+				if(i+1 == size) 
+				{
+					cout << endl;
+					break;
+				}
+
+				cout << " -> ";
+			}
+			delete[] result;
+		}
+
+		delete[] nodes;
 	}
 };
 
