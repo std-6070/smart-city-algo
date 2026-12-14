@@ -7,7 +7,7 @@
 #include "CommandInterface.h"
 // modules
 #include "ShortestPath.h"
-#include "MimimumSpanningTree.h"
+#include "MinimumSpanningTree.h"
 #include "TopologicalSorting.h"
 #include "WeightOptimization.h"
 

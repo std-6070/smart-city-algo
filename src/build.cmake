@@ -6,4 +6,4 @@ SET(SOURCE_MODULES
 
 add_executable(App)
 
-target_sources(App PRIVATE App.cpp ${SOURCES_MODULES})
+target_sources(App PRIVATE src/App.cpp ${SOURCES_MODULES})
