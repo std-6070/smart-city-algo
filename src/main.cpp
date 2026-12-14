@@ -9,6 +9,7 @@
 #include "ShortestPath.h"
 #include "kruskal.h"
 #include "kahn.h"
+#include "knapsack.h"
 
 using namespace std;
 
@@ -233,6 +234,43 @@ public:
 	}
 };
 
+class DTCommand : public ICommand
+{
+public:
+	DTCommand() : ICommand("Delivery truck optimization") {}
+	void exec() override
+	{
+		int n, capacity;
+		cin >> n >> capacity;
+
+		vector<Order> orders(n);
+		for(int i = 0; i < n; i++)
+		{
+			cin >> orders[i].id;
+			cin >> orders[i].weight;
+			cin >> orders[i].profit;
+		}
+		
+		int weight;
+		int profit;
+		vector<string> result;
+
+		result = knapsack(orders, capacity, &weight, &profit);
+		
+		cout << "Selected orders: ";
+		if(result.size() == 0)
+			cout << "None\n";
+		else
+		{
+			for(int i = 0; i < result.size(); i++)
+				cout << result[i] << " ";
+			cout << endl;
+		}
+		cout << "Total weight: " << weight << endl;
+		cout << "Maximum profit: " << profit << endl;
+	}
+};
+
 int main()
 {
 	/**
@@ -243,7 +281,8 @@ int main()
 		new ExitCommand(),
 		new ShortestPathCommand(),
 		new MCICommand(),
-		new TSCommand()
+		new TSCommand(),
+		new DTCommand()
 	};
 
 	while(true)
