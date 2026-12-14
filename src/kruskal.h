@@ -1,7 +1,11 @@
 #ifndef _KRUSKAL_H_
 #define _KRUSKAL_H_
 
-#include "edge.h"
+struct Edge
+{
+	int from, to;
+	int w;
+};
 
 /**
  * Takes a list of edges with their weight, and returns a list

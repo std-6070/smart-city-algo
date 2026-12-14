@@ -1,7 +1,11 @@
 #ifndef _KAHN_H_
 #define _KAHN_H_
 
-#include "graph.h"
+struct Graph
+{
+	int V;
+	int E[255][255];
+};
 
 /**
  * Topological sorting.
