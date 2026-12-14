@@ -1,11 +1,9 @@
-set(APP_MODULES
-	src/kruskal.cpp
-	src/kahn.cpp
+SET(SOURCE_MODULES
 	src/ShortestPath.cpp
-	src/knapsack.cpp)
+	src/MinimumSpanningTree.cpp
+	src/TopologicalSorting.cpp
+	src/WeightOptimization.cpp)
 
-set(APP_SOURCES
-	src/main.cpp)
+add_executable(App)
 
-add_executable(app)
-target_sources(app PRIVATE ${APP_MODULES} ${APP_SOURCES})
+target_sources(App PRIVATE App.cpp ${SOURCES_MODULES})

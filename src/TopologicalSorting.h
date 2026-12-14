@@ -1,5 +1,5 @@
-#ifndef _KAHN_H_
-#define _KAHN_H_
+#ifndef _TOPOLOGICAL_SORTING_H_
+#define _TOPOLOGICAL_SORTING_H_
 
 struct Graph
 {
@@ -15,4 +15,4 @@ struct Graph
  */
 int *kahn(Graph *g, int *size);
 
-#endif // _KAHN_H_
+#endif // _TOPOLOGICAL_SORTING_H_

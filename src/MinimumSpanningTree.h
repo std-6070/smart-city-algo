@@ -1,5 +1,5 @@
-#ifndef _KRUSKAL_H_
-#define _KRUSKAL_H_
+#ifndef _MIMIMUM_SPANNING_TREE_H_
+#define _MIMIMUM_SPANNING_TREE_H_
 
 struct Edge
 {
@@ -15,4 +15,4 @@ struct Edge
  */
 Edge *kruskal(int num_vertices, int n, Edge *e, int *size, int *cost);
 
-#endif // _KRUSKAL_H_
+#endif // _MIMIMUM_SPANNING_TREE_H_

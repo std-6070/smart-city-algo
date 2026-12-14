@@ -4,12 +4,12 @@
 #include <unordered_map>
 #include <algorithm>
 
-#include "command.h"
+#include "CommandInterface.h"
 // modules
 #include "ShortestPath.h"
-#include "kruskal.h"
-#include "kahn.h"
-#include "knapsack.h"
+#include "MimimumSpanningTree.h"
+#include "TopologicalSorting.h"
+#include "WeightOptimization.h"
 
 using namespace std;
 

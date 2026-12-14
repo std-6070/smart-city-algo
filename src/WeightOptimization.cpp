@@ -1,5 +1,5 @@
 #include <algorithm>
-#include "knapsack.h"
+#include "WeightOptimization.h"
 
 using namespace std;
 

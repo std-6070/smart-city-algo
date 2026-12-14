@@ -1,5 +1,5 @@
-#ifndef _COMMAND_H_
-#define _COMMAND_H_
+#ifndef _COMMAND_INTERFCAE_H_
+#define _COMMAND_INTERFCAE_H_
 
 #include <string>
 
@@ -22,4 +22,4 @@ public:
 	virtual void exec() = 0;
 };
 
-#endif // _COMMAND_H_
+#endif // _COMMAND_INTERFCAE_H_
