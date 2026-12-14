@@ -59,8 +59,7 @@ Edge *kruskal(int num_vertices, int n, Edge *e, int *size, int *cost)
 		}
 	}
 	
-	// We can tell if the graph is connected by using
-	// this logic
+	// We can tell if the graph is not connected by using this logic
 	if(ilist != num_vertices - 1 || ilist == 0) {
 		*cost = 0;
 		return nullptr;
