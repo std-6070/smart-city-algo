@@ -1,7 +1,8 @@
 set(APP_MODULES
 	src/graph.cpp
 	src/kruskal.cpp
-	src/kahn.cpp)
+	src/kahn.cpp
+	src/ShortestPath.cpp)
 
 set(APP_SOURCES
 	src/main.cpp)
