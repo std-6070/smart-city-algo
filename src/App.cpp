@@ -194,14 +194,17 @@ public:
 		}
 
 		Graph g;
-		init_graph(n, &g);
+		g.V = n;
+		for(int i = 0; i < n; i++)
+			for(int j = 0; j < n; j++)
+				g.E[i][j] = 0;
 
 		for(int i = 0; i < e; i++)
 		{
 			string from, to;
 			cin >> from >> to;
-
-			add_edge(&g, map[from], map[to]);
+			
+			g.E[map[from]][map[to]] = 1;
 		}
 
 		int *result;

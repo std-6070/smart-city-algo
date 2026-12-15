@@ -2,7 +2,7 @@
  * Credit: This code was heavily inspired from Greeks for Greeks, and Wikipidia.
  */
 #include <stdlib.h>
-#include "MimimumSpanningTree.h"
+#include "MinimumSpanningTree.h"
 
 int comparator(const void *p1, const void *p2) {
 	const Edge *v1 = (const Edge *)p1;

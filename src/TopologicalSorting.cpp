@@ -34,8 +34,8 @@ void dfs(int v, Graph *g, int *visited, int *stack, int *index, int *cycle) {
  * Result is returned as an array, with length of len
  */
 int *kahn(Graph *g, int *size) {
-	int visited[MAX_EDGES];
-	int stack[MAX_EDGES];
+	int visited[255];
+	int stack[255];
 	int index = 0;
 	int cycle = 0;
 	int i;
