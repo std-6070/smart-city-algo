@@ -3,6 +3,7 @@
 #include <string>
 #include <unordered_map>
 #include <algorithm>
+#include <iomanip>
 
 #include "CommandInterface.h"
 // modules
@@ -24,83 +25,150 @@ public:
 	}
 };
 
+
 /**
  * 01 / Shortest path optimization
- * by Fares 
+ * by Fares
  */
 class ShortestPathCommand : public ICommand
 {
 public:
-	ShortestPathCommand() : ICommand("Shortest Path Optimization") {}
+    ShortestPathCommand() : ICommand("Shortest Path Optimization") {}
 
-	void exec() override
-	{
-		int n, m;
-		cin >> n >> m;
+    void exec() override
+    {
+        int n, m;
+        cin >> n >> m;
 
-		if(n <= 0 || m < 0)
-		{
-			cout << "Invalid input.\n";
-			return;
-		}
+        if(n <= 0 || m < 0)
+        {
+            cout << "Invalid input.\n";
+            return;
+        }
 
-		vector<string> nodes(n);
-		unordered_map<string, int> map;
+        vector<string> nodes(n);
+        unordered_map<string, int> map;
 
-		for(int i = 0; i < n; i++)
-		{
-			cin >> nodes[i];
+        for(int i = 0; i < n; i++)
+        {
+            cin >> nodes[i];
 
-			if(map.count(nodes[i]))
-			{
-				cout << "Duplicate location name.\n";
-				return;
-			}
+            if(map.count(nodes[i]))
+            {
+                cout << "Duplicate location name.\n";
+                return;
+            }
 
-			map[nodes[i]] = i;
-		}
+            map[nodes[i]] = i;
+        }
 
-		vector<vector<pair<int, int>>> graph(n);
-		vector<vector<long long>> dist(n, vector<long long>(n, INF));
+        vector<vector<pair<int, int>>> graph(n);
+        vector<vector<long long>> dist(n, vector<long long>(n, INF));
 
-		for(int i = 0; i < n; i++)
-			dist[i][i] = 0;
+        for(int i = 0; i < n; i++)
+            dist[i][i] = 0;
 
-		for(int i = 0; i < m; i++)
-		{
-			string from, to;
-			int w;
-			cin >> from >> to >> w;
+        for(int i = 0; i < m; i++)
+        {
+            string from, to;
+            int w;
+            cin >> from >> to >> w;
 
-			if(!map.count(from) || !map.count(to) || w < 0)
-			{
-				cout << "Invalid road input.\n";
-				return;
-			}
+            if(!map.count(from) || !map.count(to) || w < 0)
+            {
+                cout << "Invalid road input.\n";
+                return;
+            }
 
-			int u = map[from];
-			int v = map[to];
+            int u = map[from];
+            int v = map[to];
 
-			// Roads are undirected.
-			graph[u].push_back({v, w});
-			graph[v].push_back({u, w});
+            // Roads are undirected.
+            graph[u].push_back({v, w});
+            graph[v].push_back({u, w});
 
-			dist[u][v] = min(dist[u][v], (long long)w);
-			dist[v][u] = min(dist[v][u], (long long)w);
-		}
+            dist[u][v] = min(dist[u][v], (long long)w);
+            dist[v][u] = min(dist[v][u], (long long)w);
+        }
 
-		string warehouse, destination;
-		cin >> warehouse >> destination;
+        string warehouse, destination;
+        cin >> warehouse >> destination;
 
-		if(!map.count(warehouse) || !map.count(destination))
-		{
-			cout << "Invalid warehouse or destination.\n";
-			return;
-		}
+        if(!map.count(warehouse) || !map.count(destination))
+        {
+            cout << "Invalid warehouse or destination.\n";
+            return;
+        }
 
-		dijkstra(map[warehouse], map[destination], graph, nodes);
-		floydWarshall(dist, nodes);
-	}
+        // Dijkstra
+        DijkstraResult result = dijkstra(
+            map[warehouse],
+            map[destination],
+            graph
+        );
+
+        cout << "\nDijkstra from " << warehouse << ":\n";
+
+        for(int i = 0; i < n; i++)
+        {
+            cout << nodes[i] << ": ";
+
+            if(result.dist[i] == INF)
+                cout << "INF";
+            else
+                cout << result.dist[i];
+
+            cout << "   ";
+        }
+
+        cout << '\n';
+
+        if(!result.reachable)
+        {
+            cout << "Path to " << destination << ": No path\n";
+        }
+        else
+        {
+            cout << "Path to " << destination << ": ";
+
+            for(int i = 0; i < result.path.size(); i++)
+            {
+                cout << nodes[result.path[i]];
+
+                if(i + 1 < result.path.size())
+                    cout << " -> ";
+            }
+
+            cout << "\nTotal cost: " << result.totalCost << '\n';
+        }
+
+        // Floyd-Warshall
+        vector<vector<long long>> fwResult = floydWarshall(dist);
+
+        cout << "\nFloyd-Warshall matrix:\n";
+
+        cout << setw(8) << "";
+
+        for(int i = 0; i < n; i++)
+            cout << setw(8) << nodes[i];
+
+        cout << '\n';
+
+        for(int i = 0; i < n; i++)
+        {
+            cout << setw(8) << nodes[i];
+
+            for(int j = 0; j < n; j++)
+            {
+                if(fwResult[i][j] == INF)
+                    cout << setw(8) << "INF";
+                else
+                    cout << setw(8) << fwResult[i][j];
+            }
+
+            cout << '\n';
+        }
+    }
 };
 
 /**

@@ -1,3 +1,4 @@
+
 #ifndef SHORTEST_PATH_H
 #define SHORTEST_PATH_H
 
@@ -7,16 +8,22 @@
 
 extern const long long INF;
 
-void dijkstra(
+struct DijkstraResult
+{
+    std::vector<long long> dist;
+    std::vector<int> path;
+    long long totalCost;
+    bool reachable;
+};
+
+DijkstraResult dijkstra(
     int start,
     int destination,
-    const std::vector<std::vector<std::pair<int, int>>>& graph,
-    const std::vector<std::string>& names
+    const std::vector<std::vector<std::pair<int, int>>>& graph
 );
 
-void floydWarshall(
-    std::vector<std::vector<long long>>& dist,
-    const std::vector<std::string>& names
+std::vector<std::vector<long long>> floydWarshall(
+    std::vector<std::vector<long long>> dist
 );
 
 #endif

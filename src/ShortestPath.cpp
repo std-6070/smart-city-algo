@@ -1,22 +1,21 @@
+
 #include "ShortestPath.h"
 
-#include <iostream>
 #include <queue>
 #include <algorithm>
-#include <iomanip>
 
 using namespace std;
 
 const long long INF = 1e18;
 
-void dijkstra(
+DijkstraResult dijkstra(
     int start,
     int destination,
-    const vector<vector<pair<int, int>>>& graph,
-    const vector<string>& names
+    const vector<vector<pair<int, int>>>& graph
 )
 {
     int n = static_cast<int>(graph.size());
+
     vector<long long> dist(n, INF);
     vector<int> parent(n, -1);
 
@@ -47,55 +46,36 @@ void dijkstra(
             {
                 dist[v] = dist[u] + cost;
                 parent[v] = u;
+
                 pq.push({dist[v], v});
             }
         }
     }
 
-    cout << "\nDijkstra from " << names[start] << ":\n";
+    DijkstraResult result;
 
-    for (int i = 0; i < n; i++)
+    result.dist = dist;
+    result.totalCost = dist[destination];
+    result.reachable = (dist[destination] != INF);
+
+    if (result.reachable)
     {
-        cout << names[i] << ": ";
-        if (dist[i] == INF)
-            cout << "INF";
-        else
-            cout << dist[i];
-        cout << "   ";
-    }
-    cout << '\n';
+        int current = destination;
 
-    if (dist[destination] == INF)
-    {
-        cout << "Path to " << names[destination] << ": No path\n";
-        return;
-    }
+        while (current != -1)
+        {
+            result.path.push_back(current);
+            current = parent[current];
+        }
 
-    vector<int> path;
-    int current = destination;
-
-    while (current != -1)
-    {
-        path.push_back(current);
-        current = parent[current];
+        reverse(result.path.begin(), result.path.end());
     }
 
-    reverse(path.begin(), path.end());
-
-    cout << "Path to " << names[destination] << ": ";
-    for (int i = 0; i < static_cast<int>(path.size()); i++)
-    {
-        cout << names[path[i]];
-        if (i + 1 < static_cast<int>(path.size()))
-            cout << " -> ";
-    }
-
-    cout << "\nTotal cost: " << dist[destination] << '\n';
+    return result;
 }
 
-void floydWarshall(
-    vector<vector<long long>>& dist,
-    const vector<string>& names
+vector<vector<long long>> floydWarshall(
+    vector<vector<long long>> dist
 )
 {
     int n = static_cast<int>(dist.size());
@@ -117,25 +97,5 @@ void floydWarshall(
         }
     }
 
-    cout << "\nFloyd-Warshall matrix:\n";
-    cout << setw(8) << "";
-
-    for (int i = 0; i < n; i++)
-        cout << setw(8) << names[i];
-
-    cout << '\n';
-
-    for (int i = 0; i < n; i++)
-    {
-        cout << setw(8) << names[i];
-
-        for (int j = 0; j < n; j++)
-        {
-            if (dist[i][j] == INF)
-                cout << setw(8) << "INF";
-            else
-                cout << setw(8) << dist[i][j];
-        }
-        cout << '\n';
-    }
+    return dist;
 }
