@@ -13,6 +13,6 @@ struct Graph
  * Receives a graph and returns a list of integers with
  * size of `size`.
  */
-int *kahn(Graph *g, int *size);
+int *tpSort(Graph *g, int *size);
 
 #endif // _TOPOLOGICAL_SORTING_H_

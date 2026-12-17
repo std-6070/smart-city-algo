@@ -278,7 +278,7 @@ public:
 		int *result;
 		int size;
 
-		result = kahn(&g, &size);
+		result = tpSort(&g, &size);
 		if(!result)
 		{
 			cout << "Cycle detected.\n";

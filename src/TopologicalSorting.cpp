@@ -33,7 +33,7 @@ void dfs(int v, Graph *g, int *visited, int *stack, int *index, int *cycle) {
  * Topological sorting.
  * Result is returned as an array, with length of len
  */
-int *kahn(Graph *g, int *size) {
+int *tpSort(Graph *g, int *size) {
 	int visited[255];
 	int stack[255];
 	int index = 0;
