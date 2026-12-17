@@ -12,35 +12,64 @@ int main()
     graph[0].push_back({1, 4});
     graph[1].push_back({0, 4});
 
+    cout << "========== Test Case 2 ==========" << endl;
+
+    cout << "\nInput:" << endl;
+    cout << "3 1" << endl;
+    cout << "W A 4" << endl;
+    cout << "Source: W" << endl;
+    cout << "Destination: B" << endl;
+
     DijkstraResult result = dijkstra(0, 2, graph);
 
-    bool passed = true;
+    cout << "\nExpected Output:" << endl;
+    cout << "Shortest Distances: W=0 A=4 B=INF" << endl;
+    cout << "Path: No path available" << endl;
+    cout << "Total Cost: INF" << endl;
 
-    if (result.dist[2] != INF)
+    cout << "\nActual Output:" << endl;
+    cout << "Shortest Distances: ";
+    for (int i = 0; i < result.dist.size(); i++)
     {
-        cout << "Expected Distance: INF" << endl;
-        cout << "Actual Distance: " << result.dist[2] << endl;
-        passed = false;
+        if (result.dist[i] == INF)
+            cout << "INF ";
+        else
+            cout << result.dist[i] << " ";
     }
+    cout << endl;
 
-    if (result.reachable != false)
-    {
-        cout << "Expected Reachable: false" << endl;
-        cout << "Actual Reachable: true" << endl;
-        passed = false;
-    }
-
-    if (!result.path.empty())
-    {
-        cout << "Expected Path: Empty" << endl;
-        cout << "Actual Path: Not Empty" << endl;
-        passed = false;
-    }
-
-    if (passed)
-        cout << "Test Case 2: PASSED" << endl;
+    cout << "Path: ";
+    if (result.path.empty())
+        cout << "No path available";
     else
-        cout << "Test Case 2: FAILED" << endl;
+    {
+        for (int i = 0; i < result.path.size(); i++)
+        {
+            if (i > 0) cout << " -> ";
+            cout << "WAB"[result.path[i]];
+        }
+    }
+    cout << endl;
 
+    cout << "Total Cost: ";
+    if (result.totalCost == INF)
+        cout << "INF" << endl;
+    else
+        cout << result.totalCost << endl;
+
+    bool passed = (result.dist == vector<long long>{0, 4, INF} &&
+                   !result.reachable &&
+                   result.path.empty());
+
+   cout << "\nTest Result: ";
+
+if (passed == true)
+{
+    cout << "PASSED" << endl;
+}
+else
+{
+    cout << "FAILED" << endl;
+}
     return 0;
 }
