@@ -66,3 +66,8 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# archieves
+*.zip
+*.7z
+*.zst
